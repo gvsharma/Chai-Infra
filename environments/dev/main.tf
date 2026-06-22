@@ -2,7 +2,7 @@ locals {
   name_prefix = "chai-${var.environment}"
 
   common_tags = {
-    Project     = "CHAI"
+    Project     = "chai"
     ManagedBy   = "Terraform"
     Environment = var.environment
   }

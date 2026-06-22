@@ -1,0 +1,20 @@
+---
+description: CHAI AWS infrastructure conventions
+globs: "**/*.tf"
+alwaysApply: true
+---
+
+# CHAI AWS tagging
+
+All AWS resources for CHAI (Cognitive Hub for Automation & Intelligence) must use:
+
+- `Project = chai`
+- `ManagedBy = Terraform`
+
+Apply via provider `default_tags` and module-level `tags` merges. Do not use `CHAI` uppercase or other project tag values.
+
+# AWS account
+
+Deploy CHAI infrastructure to AWS account **085863558134** (shared with Gamya Couture / KrishiFarms), unless the user specifies otherwise.
+
+Default region: `us-east-1`.

@@ -3,9 +3,9 @@ provider "aws" {
 
   default_tags {
     tags = {
-      Project    = "CHAI"
-      ManagedBy  = "Terraform"
-      Component  = "bootstrap"
+      Project   = "chai"
+      ManagedBy = "Terraform"
+      Component = "bootstrap"
     }
   }
 }

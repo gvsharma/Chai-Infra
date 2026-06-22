@@ -3,8 +3,8 @@ provider "aws" {
 
   default_tags {
     tags = {
-      Project    = "CHAI"
-      ManagedBy  = "Terraform"
+      Project     = "chai"
+      ManagedBy   = "Terraform"
       Environment = var.environment
     }
   }

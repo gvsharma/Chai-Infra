@@ -204,6 +204,22 @@ For production agents, replace the placeholder by:
 1. Adding agent-specific source under `environments/dev/lambda/<agent>/handler.py`
 2. Extending the agent object with `source_path` and passing it to `module.agents_lambda`
 
+## Tagging
+
+All AWS resources are tagged via provider `default_tags` and module-level merges:
+
+| Tag | Value |
+|-----|-------|
+| `Project` | `chai` |
+| `ManagedBy` | `Terraform` |
+| `Environment` | `dev` (or target environment) |
+
+Agent-specific resources also receive `Agent = <agent-name>`.
+
+> **Note:** `aws lambda list-functions` does not return tags inline. Use `aws lambda list-tags --resource <function-arn>` to verify Lambda tags.
+
+CHAI deploys to AWS account **085863558134** (shared with Gamya Couture / KrishiFarms) in **us-east-1** unless configured otherwise.
+
 ## IAM permissions (least privilege)
 
 The shared `chai-lambda-role` grants:

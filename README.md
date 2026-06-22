@@ -54,5 +54,5 @@ Designed for AWS Free Tier and low-frequency schedules. Expected idle cost: **un
 
 All resources are tagged:
 
-- `Project = CHAI`
+- `Project = chai`
 - `ManagedBy = Terraform`

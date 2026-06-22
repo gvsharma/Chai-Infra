@@ -1,6 +1,6 @@
 aws_region       = "us-east-1"
 environment      = "dev"
-data_bucket_name = "chai-data-123456789012"
+data_bucket_name = "chai-data-085863558134"
 
 agents = {
   gmail-agent = {

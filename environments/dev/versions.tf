@@ -13,8 +13,7 @@ terraform {
   }
 
   backend "s3" {
-    # Configure after bootstrap. See DEPLOYMENT.md.
-    bucket         = "REPLACE_WITH_STATE_BUCKET"
+    bucket         = "chai-terraform-state-085863558134"
     key            = "dev/terraform.tfstate"
     region         = "us-east-1"
     dynamodb_table = "chai-terraform-locks"
