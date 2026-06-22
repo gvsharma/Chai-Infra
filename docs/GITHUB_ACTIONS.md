@@ -12,17 +12,21 @@ Authentication uses **GitHub OIDC** (no long-lived AWS access keys). The shared 
 
 ## One-time AWS bootstrap
 
+**Prerequisite:** `ChaiGitHubTerraformRole` must exist in AWS before the Terraform workflow can run. The workflow was merged in PR #1, but bootstrap must be (re-)applied locally if the role was not created yet.
+
 Apply bootstrap with GitHub Actions enabled (creates `ChaiGitHubTerraformRole`):
 
 ```bash
 cd bootstrap
 cp terraform.tfvars.example terraform.tfvars
-# edit terraform.tfvars if needed
+# edit terraform.tfvars if needed (github_repository must match this repo)
 terraform init
 terraform apply
 ```
 
-Save `github_terraform_role_arn` from outputs.
+Or run `./scripts/bootstrap-github-oidc.sh` from the repo root.
+
+Save `github_terraform_role_arn` from outputs and set it as the `AWS_ROLE_ARN` repository variable (the workflow falls back to the default ARN if unset).
 
 ## Chai-Infra repository setup
 
@@ -85,7 +89,7 @@ Do **not** commit API keys. Configure sensitive Lambda environment variables in 
 
 | Issue | Resolution |
 |-------|------------|
-| OIDC `Not authorized to perform sts:AssumeRoleWithWebIdentity` | Confirm repo name matches `github_repository` / `github_app_repository` in Terraform |
+| OIDC `Not authorized to perform sts:AssumeRoleWithWebIdentity` | **Most common:** `ChaiGitHubTerraformRole` missing — run `cd bootstrap && terraform apply` (see `terraform.tfvars.example`). Also confirm repo name matches `github_repository` / `github_app_repository` in Terraform |
 | Terraform state lock | Wait or force-unlock after confirming no other run is active |
 | Lambda deploy `AccessDeniedException` | Re-apply infra so `ci_lambda_deploy` role includes the function ARN |
 | Tests pass locally but fail in CI | Ensure `requirements-dev.txt` pins all test dependencies |

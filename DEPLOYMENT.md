@@ -74,15 +74,24 @@ cd bootstrap
 cp terraform.tfvars.example terraform.tfvars
 ```
 
-Edit `terraform.tfvars`:
+Edit `terraform.tfvars` (copy all fields from `terraform.tfvars.example`):
 
 ```hcl
 aws_region        = "us-east-1"
 state_bucket_name = "chai-terraform-state-YOUR_ACCOUNT_ID"
 lock_table_name   = "chai-terraform-locks"
+
+# Required before GitHub Actions Terraform workflows can assume AWS via OIDC
+enable_github_actions              = true
+github_repository                  = "YOUR_ORG/Chai-Infra"
+github_terraform_role_name         = "ChaiGitHubTerraformRole"
+create_github_oidc_provider        = false
+github_attach_administrator_access = true
 ```
 
 > S3 bucket names must be globally unique. Replace `YOUR_ACCOUNT_ID` with your 12-digit AWS account ID.
+>
+> If bootstrap was applied before `bootstrap/github_actions.tf` existed, run `terraform apply` again so `ChaiGitHubTerraformRole` is created. Without that role, CI fails with `Not authorized to perform sts:AssumeRoleWithWebIdentity`.
 
 ```bash
 terraform init
@@ -90,7 +99,7 @@ terraform plan
 terraform apply
 ```
 
-Save the outputs:
+Save the outputs (especially `github_terraform_role_arn` for the `AWS_ROLE_ARN` GitHub variable):
 
 ```bash
 terraform output
