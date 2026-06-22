@@ -1,0 +1,14 @@
+output "rule_name" {
+  description = "Name of the EventBridge schedule rule."
+  value       = aws_cloudwatch_event_rule.this.name
+}
+
+output "rule_arn" {
+  description = "ARN of the EventBridge schedule rule."
+  value       = aws_cloudwatch_event_rule.this.arn
+}
+
+output "schedule_expression" {
+  description = "Schedule expression configured on the rule."
+  value       = aws_cloudwatch_event_rule.this.schedule_expression
+}

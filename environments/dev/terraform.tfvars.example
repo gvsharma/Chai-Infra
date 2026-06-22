@@ -1,0 +1,55 @@
+aws_region       = "us-east-1"
+environment      = "dev"
+data_bucket_name = "chai-data-123456789012"
+
+agents = {
+  gmail-agent = {
+    schedule_expression = "rate(1 hour)"
+    memory_size         = 128
+    timeout             = 120
+    description         = "Gmail summarization agent"
+    environment_variables = {
+      AGENT_TYPE = "gmail"
+    }
+  }
+
+  photo-agent = {
+    schedule_expression = "rate(6 hours)"
+    memory_size         = 256
+    timeout             = 300
+    description         = "Google Photos backup agent"
+    environment_variables = {
+      AGENT_TYPE = "photos"
+    }
+  }
+
+  weather-agent = {
+    schedule_expression = "rate(1 day)"
+    memory_size         = 128
+    timeout             = 60
+    description         = "Weather notification agent"
+    environment_variables = {
+      AGENT_TYPE = "weather"
+    }
+  }
+
+  # farm-market-agent = {
+  #   schedule_expression = "rate(1 day)"
+  #   memory_size         = 128
+  #   timeout             = 60
+  #   description         = "Farm market availability alerts"
+  #   environment_variables = {
+  #     AGENT_TYPE = "farm-market"
+  #   }
+  # }
+
+  # telegram-agent = {
+  #   schedule_expression = "rate(30 minutes)"
+  #   memory_size         = 128
+  #   timeout             = 30
+  #   description         = "Telegram notification dispatcher"
+  #   environment_variables = {
+  #     AGENT_TYPE = "telegram"
+  #   }
+  # }
+}
