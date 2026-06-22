@@ -56,3 +56,7 @@ All resources are tagged:
 
 - `Project = chai`
 - `ManagedBy = Terraform`
+
+## CI/CD
+
+GitHub Actions workflows deploy infrastructure and wire OIDC roles for the [Chai](https://github.com/gvsharma/Chai) app repo. See [docs/GITHUB_ACTIONS.md](./docs/GITHUB_ACTIONS.md) for setup.

@@ -32,3 +32,18 @@ output "log_group_names" {
   description = "Map of agent name to CloudWatch log group name."
   value       = { for name, logs in module.agent_log_groups : name => logs.log_group_name }
 }
+
+output "lambda_deploy_github_setup" {
+  description = "GitHub repository secrets/variables for chai-app Lambda deploy workflow."
+  value = var.enable_lambda_github_deploy ? {
+    secret_AWS_LAMBDA_DEPLOY_ROLE_ARN   = module.ci_lambda_deploy[0].deploy_role_arn
+    variable_AWS_REGION                 = var.aws_region
+    variable_GMAIL_LAMBDA_FUNCTION_NAME = "gmail-agent"
+    deployable_function_names           = var.lambda_deploy_function_names
+  } : null
+}
+
+output "terraform_ci_role_arn" {
+  description = "IAM role ARN for GitHub Actions Terraform on this repo."
+  value       = "arn:aws:iam::${var.aws_account_id}:role/ChaiGitHubTerraformRole"
+}

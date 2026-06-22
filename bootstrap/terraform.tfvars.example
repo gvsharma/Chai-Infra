@@ -1,3 +1,11 @@
 aws_region        = "us-east-1"
 state_bucket_name = "chai-terraform-state-085863558134"
 lock_table_name   = "chai-terraform-locks"
+
+# Same AWS account as Gamya Couture / KrishiFarms
+aws_account_id                     = "085863558134"
+enable_github_actions              = true
+github_repository                  = "gvsharma/Chai-Infra"
+github_terraform_role_name         = "ChaiGitHubTerraformRole"
+create_github_oidc_provider        = false
+github_attach_administrator_access = true

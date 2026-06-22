@@ -1,3 +1,5 @@
+data "aws_caller_identity" "current" {}
+
 locals {
   name_prefix = "chai-${var.environment}"
 
@@ -8,6 +10,12 @@ locals {
   }
 
   agents = var.agents
+
+  lambda_deploy_function_arns = [
+    for name in var.lambda_deploy_function_names :
+    module.agents_lambda[name].function_arn
+    if contains(keys(module.agents_lambda), name)
+  ]
 }
 
 module "chai_data" {
@@ -46,10 +54,10 @@ module "agents_lambda" {
   source   = "../../modules/lambda"
   for_each = local.agents
 
-  function_name = each.key
-  role_arn      = module.lambda_iam.role_arn
-  memory_size   = each.value.memory_size
-  timeout       = each.value.timeout
+  function_name  = each.key
+  role_arn       = module.lambda_iam.role_arn
+  memory_size    = each.value.memory_size
+  timeout        = each.value.timeout
   log_group_name = module.agent_log_groups[each.key].log_group_name
 
   environment_variables = merge(
@@ -87,6 +95,21 @@ module "agents_schedule" {
   tags = merge(local.common_tags, {
     Agent = each.key
   })
+
+  depends_on = [module.agents_lambda]
+}
+
+module "ci_lambda_deploy" {
+  count  = var.enable_lambda_github_deploy ? 1 : 0
+  source = "../../modules/ci-lambda-deploy-iam"
+
+  name_prefix          = local.name_prefix
+  github_repository    = var.github_app_repository
+  lambda_function_arns = local.lambda_deploy_function_arns
+  create_oidc_provider = var.create_github_oidc_provider
+  allowed_ref_subjects = var.lambda_deploy_allowed_ref_subjects
+
+  tags = local.common_tags
 
   depends_on = [module.agents_lambda]
 }
