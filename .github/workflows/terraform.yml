@@ -5,7 +5,8 @@
 # Push → main             : fmt, init, validate, plan, then apply -auto-approve
 # Manual (workflow_dispatch): plan; optional apply with development environment approval
 #
-# Authentication: GitHub OIDC → AWS IAM role (ChaiGitHubTerraformRole)
+# Authentication: GitHub OIDC → AWS IAM role (ChaiGitHubTerraformRole).
+# Prerequisite: apply bootstrap once (see docs/GITHUB_ACTIONS.md).
 # Region: us-east-1
 # Working directory: environments/dev
 # Account: 085863558134
